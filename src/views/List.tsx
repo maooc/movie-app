@@ -33,30 +33,31 @@ const Movie = () => {
   const [totalPages, setTotalPages] = useState<number>(0)
 
   // Set menu service
-  const [menu, menuService] = useMemo((): any => {
+  const { menu, menuService, isUSeTypeMenu: useTypeMenu } = useMemo((): any => {
     const title: string = urlParams.menu ? urlParams.menu.replaceAll('-', ' ') : ''
 
     switch (urlParams.menu) {
       case 'popular':
-        setIsUseTypeMenu(true)
-        return [title, getPopular]
+        return { menu: title, menuService: getPopular, isUSeTypeMenu: true }
       case 'now-playing':
-        setIsUseTypeMenu(false)
-        return [title, getNowPlaying]
+        return { menu: title, menuService: getNowPlaying, isUSeTypeMenu: false }
       case 'top-rated':
-        setIsUseTypeMenu(true)
-        return [title, getTopRated]
+        return { menu: title, menuService: getTopRated, isUSeTypeMenu: true }
       case 'upcoming':
-        setIsUseTypeMenu(false)
-        return [title, getUpcoming]
+        return { menu: title, menuService: getUpcoming, isUSeTypeMenu: false }
       case 'airing-today':
-        setIsUseTypeMenu(false)
-        return [title, getAiringToday]
+        return { menu: title, menuService: getAiringToday, isUSeTypeMenu: false }
       case 'on-the-air':
-        setIsUseTypeMenu(false)
-        return [title, getOnTheAir]
+        return { menu: title, menuService: getOnTheAir, isUSeTypeMenu: false }
+      default:
+        return { menu: title, menuService: getPopular, isUSeTypeMenu: true }
     }
   }, [urlParams])
+
+  // Update isUSeTypeMenu when urlParams change
+  useEffect(() => {
+    setIsUseTypeMenu(useTypeMenu)
+  }, [useTypeMenu])
 
   // Get data popular
   const getData = async () => {

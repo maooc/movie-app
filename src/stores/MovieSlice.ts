@@ -25,6 +25,6 @@ export const MovieSlice = createSlice({
 export const { setMenuActive } = MovieSlice.actions
 
 // Export state
-export const getMenuActive = (state: RootState) => state.counter.menuActive
+export const getMenuActive = (state: RootState) => state.movie.menuActive
 
 export default MovieSlice.reducer
