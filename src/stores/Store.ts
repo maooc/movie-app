@@ -3,7 +3,7 @@ import movieReducer from 'stores/MovieSlice'
 
 export const store = configureStore({
   reducer: {
-    counter: movieReducer,
+    movie: movieReducer,
   },
 })
 

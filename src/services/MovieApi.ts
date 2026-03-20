@@ -68,11 +68,21 @@ export const getRecommendation = async (type: string, id: string, payload: IDeta
 }
 
 export const searchFilm = async (payload: object) => {
-  const response = await Api().get(`search/movie`, { params: payload })
-  return response
+  try {
+    const response = await Api().get(`search/movie`, { params: payload })
+    return response
+  } catch (error) {
+    console.error('Error searching film:', error)
+    throw error
+  }
 }
 
 export const searchTv = async (payload: object) => {
-  const response = await Api().get(`search/tv`, { params: payload })
-  return response
+  try {
+    const response = await Api().get(`search/tv`, { params: payload })
+    return response
+  } catch (error) {
+    console.error('Error searching TV:', error)
+    throw error
+  }
 }
